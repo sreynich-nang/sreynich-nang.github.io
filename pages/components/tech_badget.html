@@ -1,18 +1,29 @@
 <div class="container">
   <h2 class="fw-bold display-6 text-center mb-3">My Tech Stacks</h2>
-  <p class="text-center text-muted mb-5">Click on a category below to filter the technologies I work with.</p>
+  <p class="text-center text-muted mb-4">Click on a category below to filter the technologies I work with.</p>
   
   <!-- Filter Buttons -->
-  <div id="tech-filters" class="d-flex flex-wrap justify-content-center mb-5"></div>
+  <div id="tech-filters" class="sec-tech-filters d-flex flex-wrap justify-content-center mb-5"></div>
 
   <!-- Badges Grid -->
-  <div id="tech-grid" class="row g-4 justify-content-center"></div>
+  <div id="tech-grid" class="row g-3 g-md-4 justify-content-center"></div>
+
+  <!-- Load All / Show Less Toggle -->
+  <div id="tech-actions" class="sec-tech-actions text-center mt-4 pt-2 d-none">
+    <p id="tech-count-status" class="sec-tech-status-text mb-3"></p>
+    <button type="button" id="tech-toggle-btn" class="btn sec-tech-load-btn rounded-pill px-4 py-2 fw-semibold">
+      Load All <i class="bi bi-chevron-down ms-1"></i>
+    </button>
+  </div>
 </div>
 
 <script>
   (function() {
+    const INITIAL_LIMIT = 12;
+
     const isSubpage = window.location.pathname.includes('/pages/') || window.location.pathname.includes('\\pages\\');
     const jsonUrl = isSubpage ? 'components/tech.json' : 'pages/components/tech.json';
+
     fetch(jsonUrl + '?t=' + new Date().getTime())
       .then(response => {
         if (!response.ok) {
@@ -23,61 +34,124 @@
       .then(data => {
         const filtersContainer = document.getElementById('tech-filters');
         const gridContainer = document.getElementById('tech-grid');
-        
+        const actionsContainer = document.getElementById('tech-actions');
+        const statusText = document.getElementById('tech-count-status');
+        const toggleBtn = document.getElementById('tech-toggle-btn');
+
         if (!filtersContainer || !gridContainer) return;
-        
-        // 1. Populate filter buttons
+
+        let currentFilter = 'all';
+        let isExpanded = false;
+
+        function getFilteredTechs(filterKey) {
+          if (filterKey === 'all') {
+            // Show curated core highlights across all domains first, followed by remaining items
+            const featured = data.technologies.filter(t => t.featured);
+            const others = data.technologies.filter(t => !t.featured);
+            return [...featured, ...others];
+          }
+          return data.technologies.filter(t => t.categories.includes(filterKey));
+        }
+
+        function getCategoryCount(catKey) {
+          if (catKey === 'all') return data.technologies.length;
+          return data.technologies.filter(t => t.categories.includes(catKey)).length;
+        }
+
+        // 1. Populate filter buttons with item counts
         filtersContainer.innerHTML = data.categories.map(cat => {
           const activeClass = cat.key === 'all' ? 'active' : '';
-          return `<button class="sec-tech-filter-btn ${activeClass}" data-filter="${cat.key}">${cat.label}</button>`;
-        }).join('');
-
-        // 2. Populate technology grid
-        gridContainer.innerHTML = data.technologies.map(tech => {
-          const categoryString = tech.categories.join(' ');
-          const styleAttr = tech.iconStyle ? `style="${tech.iconStyle}"` : '';
-          
+          const count = getCategoryCount(cat.key);
           return `
-            <div class="col-6 col-sm-4 col-md-3 sec-tech-badge-item" data-categories="${categoryString}">
-              <div class="sec-tech-badge-card">
-                <i class="${tech.iconClass}" ${styleAttr}></i>
-                <span class="sec-tech-badge-name">${tech.name}</span>
-              </div>
-            </div>
+            <button type="button" class="sec-tech-filter-btn ${activeClass}" data-filter="${cat.key}">
+              <span>${cat.label}</span>
+              <span class="sec-tech-filter-count">${count}</span>
+            </button>
           `;
         }).join('');
 
-        // 3. Attach filter button logic
-        const filterButtons = filtersContainer.querySelectorAll('.sec-tech-filter-btn');
-        const badgeItems = gridContainer.querySelectorAll('.sec-tech-badge-item');
+        // 2. Render technologies and toggle button
+        function renderGrid(animateFromIndex = 0) {
+          const filtered = getFilteredTechs(currentFilter);
+          const total = filtered.length;
+          const limit = isExpanded ? total : INITIAL_LIMIT;
+          const itemsToShow = filtered.slice(0, limit);
 
+          gridContainer.innerHTML = itemsToShow.map((tech, idx) => {
+            const styleAttr = tech.iconStyle ? `style="${tech.iconStyle}"` : '';
+            const shouldAnimate = idx >= animateFromIndex;
+            const animDelay = shouldAnimate ? `style="animation-delay: ${Math.min((idx - animateFromIndex) * 20, 280)}ms;"` : '';
+            const animClass = shouldAnimate ? 'sec-tech-animate-in' : '';
+
+            return `
+              <div class="col-6 col-md-4 col-lg-3 sec-tech-badge-item ${animClass}" ${animDelay}>
+                <div class="sec-tech-badge-card">
+                  <i class="${tech.iconClass}" ${styleAttr}></i>
+                  <span class="sec-tech-badge-name">${tech.name}</span>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          if (!actionsContainer) return;
+
+          if (total <= INITIAL_LIMIT) {
+            actionsContainer.classList.add('d-none');
+            return;
+          }
+
+          actionsContainer.classList.remove('d-none');
+          const shown = itemsToShow.length;
+
+          if (statusText) {
+            statusText.innerHTML = isExpanded
+              ? `Showing all <strong>${total}</strong> technologies`
+              : `Showing <strong>${shown}</strong> of <strong>${total}</strong> technologies`;
+          }
+
+          if (toggleBtn) {
+            toggleBtn.innerHTML = isExpanded
+              ? `Show Less <i class="bi bi-chevron-up ms-1"></i>`
+              : `Load All <i class="bi bi-chevron-down ms-1"></i>`;
+          }
+        }
+
+        // Initial render
+        renderGrid(0);
+
+        // 3. Filter button click handlers
+        const filterButtons = filtersContainer.querySelectorAll('.sec-tech-filter-btn');
         filterButtons.forEach(button => {
           button.addEventListener('click', () => {
-            // Toggle active state
             filterButtons.forEach(btn => btn.classList.remove('active'));
             button.classList.add('active');
-            
-            const filter = button.getAttribute('data-filter');
-            
-            // Filter grid items
-            badgeItems.forEach(item => {
-              const categories = item.getAttribute('data-categories').split(' ');
-              if (filter === 'all' || categories.includes(filter)) {
-                item.style.display = 'block';
-                setTimeout(() => {
-                  item.style.opacity = '1';
-                  item.style.transform = 'scale(1)';
-                }, 50);
-              } else {
-                item.style.opacity = '0';
-                item.style.transform = 'scale(0.8)';
-                setTimeout(() => {
-                  item.style.display = 'none';
-                }, 300);
-              }
-            });
+
+            currentFilter = button.getAttribute('data-filter');
+            isExpanded = false;
+            renderGrid(0);
           });
         });
+
+        // 4. Single-click Load All / Show Less toggle handler
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            if (!isExpanded) {
+              isExpanded = true;
+              renderGrid(INITIAL_LIMIT);
+            } else {
+              isExpanded = false;
+              renderGrid(INITIAL_LIMIT);
+
+              const section = document.getElementById('tech-stacks');
+              if (section) {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < 0) {
+                  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }
+            }
+          });
+        }
       })
       .catch(error => {
         console.error('Error loading tech stacks content:', error);

@@ -1,191 +1,407 @@
 {
   "categories": [
     { "key": "all", "label": "All" },
-    { "key": "fundamental", "label": "Fundamental Level" },
-    { "key": "data-scientist", "label": "Data Scientist" },
-    { "key": "data-analyse", "label": "Data Analyse" },
-    { "key": "nlp", "label": "NLP in Text" },
-    { "key": "frontend", "label": "Frontend" },
-    { "key": "backend", "label": "Backend" },
-    { "key": "tools", "label": "Tools & Others" }
+    { "key": "programming-languages", "label": "Programming Languages" },
+    { "key": "data-science", "label": "Data Science & Analytics" },
+    { "key": "ai-ml", "label": "AI / ML Engineering & Intelligent Systems" },
+    { "key": "backend", "label": "Backend & API Development" },
+    { "key": "database", "label": "Database & Vector Search" },
+    { "key": "frontend", "label": "Frontend & Integration" },
+    { "key": "devops", "label": "DevOps & Development Tools" }
   ],
   "technologies": [
     {
       "id": 1,
       "name": "Python",
-      "categories": ["data-scientist", "data-analyse", "nlp", "backend"],
+      "categories": ["programming-languages"],
+      "featured": true,
       "iconType": "devicon",
       "iconClass": "devicon-python-plain colored"
     },
     {
       "id": 2,
+      "name": "JavaScript",
+      "categories": ["programming-languages", "frontend"],
+      "featured": true,
+      "iconType": "devicon",
+      "iconClass": "devicon-javascript-plain colored"
+    },
+    {
+      "id": 3,
       "name": "SQL",
-      "categories": ["data-analyse", "backend"],
+      "categories": ["programming-languages"],
+      "featured": true,
       "iconType": "devicon",
       "iconClass": "devicon-mysql-plain colored"
     },
     {
-      "id": 3,
+      "id": 4,
+      "name": "HTML5",
+      "categories": ["programming-languages", "frontend"],
+      "iconType": "devicon",
+      "iconClass": "devicon-html5-plain colored"
+    },
+    {
+      "id": 5,
+      "name": "CSS3",
+      "categories": ["programming-languages", "frontend"],
+      "iconType": "devicon",
+      "iconClass": "devicon-css3-plain colored"
+    },
+    {
+      "id": 6,
+      "name": "Exploratory Data Analysis",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-clipboard-data-fill",
+      "iconStyle": "color: #0284c7;"
+    },
+    {
+      "id": 7,
+      "name": "Data Processing",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-gear-wide-connected",
+      "iconStyle": "color: #0d9488;"
+    },
+    {
+      "id": 8,
+      "name": "Data Transformation",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-arrow-repeat",
+      "iconStyle": "color: #8b5cf6;"
+    },
+    {
+      "id": 9,
+      "name": "Recommendation Systems",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-stars",
+      "iconStyle": "color: #f59e0b;"
+    },
+    {
+      "id": 10,
+      "name": "Data Analytics",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-graph-up-arrow",
+      "iconStyle": "color: #10b981;"
+    },
+    {
+      "id": 11,
+      "name": "Metabase",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-pie-chart-fill",
+      "iconStyle": "color: #509ee3;"
+    },
+    {
+      "id": 12,
+      "name": "Power BI",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-bar-chart-line-fill",
+      "iconStyle": "color: #f2c811;"
+    },
+    {
+      "id": 13,
+      "name": "Seaborn",
+      "categories": ["data-science"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-palette-fill",
+      "iconStyle": "color: #4c72b0;"
+    },
+    {
+      "id": 14,
       "name": "Pandas",
-      "categories": ["data-analyse", "data-scientist"],
+      "categories": ["data-science"],
+      "featured": true,
       "iconType": "devicon",
       "iconClass": "devicon-pandas-plain colored"
     },
     {
-      "id": 4,
+      "id": 15,
       "name": "NumPy",
-      "categories": ["data-analyse", "data-scientist"],
+      "categories": ["data-science"],
       "iconType": "devicon",
       "iconClass": "devicon-numpy-original colored"
     },
     {
-      "id": 5,
-      "name": "TensorFlow",
-      "categories": ["data-scientist"],
-      "iconType": "devicon",
-      "iconClass": "devicon-tensorflow-line colored"
-    },
-    {
-      "id": 6,
-      "name": "PyTorch",
-      "categories": ["data-scientist"],
-      "iconType": "devicon",
-      "iconClass": "devicon-pytorch-original colored"
-    },
-    {
-      "id": 7,
+      "id": 16,
       "name": "Scikit-Learn",
-      "categories": ["data-scientist"],
+      "categories": ["data-science"],
+      "featured": true,
       "iconType": "devicon",
       "iconClass": "devicon-scikitlearn-plain colored"
     },
     {
-      "id": 9,
-      "name": "NLTK",
-      "categories": ["nlp", "data-scientist"],
-      "iconType": "bootstrap",
-      "iconClass": "bi bi-chat-text-fill",
-      "iconStyle": "color: #65a6f0;"
+      "id": 17,
+      "name": "PyTorch",
+      "categories": ["ai-ml"],
+      "featured": true,
+      "iconType": "devicon",
+      "iconClass": "devicon-pytorch-original colored"
     },
     {
-      "id": 10,
-      "name": "spaCy",
-      "categories": ["nlp", "data-scientist"],
-      "iconType": "bootstrap",
-      "iconClass": "bi bi-cpu-fill",
-      "iconStyle": "color: #65a6f0;"
-    },
-    {
-      "id": 11,
+      "id": 18,
       "name": "Hugging Face",
-      "categories": ["nlp", "data-scientist"],
+      "categories": ["ai-ml"],
       "iconType": "bootstrap",
       "iconClass": "bi bi-emoji-smile-fill",
       "iconStyle": "color: #ffcc00;"
     },
     {
-      "id": 12,
-      "name": "JavaScript",
-      "categories": ["frontend"],
-      "iconType": "devicon",
-      "iconClass": "devicon-javascript-plain colored"
+      "id": 19,
+      "name": "YOLO",
+      "categories": ["ai-ml"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-bounding-box-circles",
+      "iconStyle": "color: #0284c7;"
     },
     {
-      "id": 14,
-      "name": "HTML5 / CSS3",
-      "categories": ["frontend"],
+      "id": 20,
+      "name": "OpenCV",
+      "categories": ["ai-ml"],
       "iconType": "devicon",
-      "iconClass": "devicon-html5-plain colored"
+      "iconClass": "devicon-opencv-plain colored"
     },
     {
-      "id": 15,
+      "id": 21,
+      "name": "Gemini API",
+      "categories": ["ai-ml"],
+      "featured": true,
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-stars",
+      "iconStyle": "color: #1a73e8;"
+    },
+    {
+      "id": 22,
+      "name": "Google ADK",
+      "categories": ["ai-ml"],
+      "featured": true,
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-google",
+      "iconStyle": "color: #ea4335;"
+    },
+    {
+      "id": 23,
+      "name": "RAG",
+      "categories": ["ai-ml"],
+      "featured": true,
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-diagram-3-fill",
+      "iconStyle": "color: #8b5cf6;"
+    },
+    {
+      "id": 24,
+      "name": "Multi-Agent Architecture",
+      "categories": ["ai-ml"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-robot",
+      "iconStyle": "color: #06b6d4;"
+    },
+    {
+      "id": 25,
+      "name": "Prompt Engineering",
+      "categories": ["ai-ml"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-chat-left-quote-fill",
+      "iconStyle": "color: #f59e0b;"
+    },
+    {
+      "id": 26,
+      "name": "NLTK",
+      "categories": ["ai-ml"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-chat-text-fill",
+      "iconStyle": "color: #65a6f0;"
+    },
+    {
+      "id": 27,
+      "name": "spaCy",
+      "categories": ["ai-ml"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-cpu-fill",
+      "iconStyle": "color: #09a3d5;"
+    },
+    {
+      "id": 28,
+      "name": "FastAPI",
+      "categories": ["backend"],
+      "featured": true,
+      "iconType": "devicon",
+      "iconClass": "devicon-fastapi-plain colored"
+    },
+    {
+      "id": 29,
+      "name": "Uvicorn",
+      "categories": ["backend"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-lightning-charge-fill",
+      "iconStyle": "color: #ff007f;"
+    },
+    {
+      "id": 30,
+      "name": "REST API",
+      "categories": ["backend"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-cloud-arrow-up-fill",
+      "iconStyle": "color: #0284c7;"
+    },
+    {
+      "id": 31,
+      "name": "WebSocket",
+      "categories": ["backend"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-broadcast-pin",
+      "iconStyle": "color: #f97316;"
+    },
+    {
+      "id": 32,
+      "name": "ORM",
+      "categories": ["backend"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-layers-half",
+      "iconStyle": "color: #6366f1;"
+    },
+    {
+      "id": 33,
+      "name": "PostgreSQL",
+      "categories": ["database"],
+      "featured": true,
+      "iconType": "devicon",
+      "iconClass": "devicon-postgresql-plain colored"
+    },
+    {
+      "id": 34,
+      "name": "pgvector",
+      "categories": ["database"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-bezier2",
+      "iconStyle": "color: #336791;"
+    },
+    {
+      "id": 35,
+      "name": "Qdrant",
+      "categories": ["database"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-boxes",
+      "iconStyle": "color: #dc2626;"
+    },
+    {
+      "id": 36,
+      "name": "Redis",
+      "categories": ["database"],
+      "iconType": "devicon",
+      "iconClass": "devicon-redis-plain colored"
+    },
+    {
+      "id": 37,
+      "name": "Database Design",
+      "categories": ["database"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-database-fill-check",
+      "iconStyle": "color: #06b6d4;"
+    },
+    {
+      "id": 38,
       "name": "Bootstrap",
       "categories": ["frontend"],
       "iconType": "devicon",
       "iconClass": "devicon-bootstrap-plain colored"
     },
     {
-      "id": 16,
-      "name": "Power BI",
-      "categories": ["data-analyse"],
+      "id": 39,
+      "name": "Browser APIs",
+      "categories": ["frontend"],
       "iconType": "bootstrap",
-      "iconClass": "bi bi-bar-chart-line-fill",
-      "iconStyle": "color: #f2c811;"
+      "iconClass": "bi bi-window-stack",
+      "iconStyle": "color: #3b82f6;"
     },
     {
-      "id": 21,
-      "name": "Seaborn",
-      "categories": ["data-scientist", "data-analyse"],
+      "id": 40,
+      "name": "Camera Integration",
+      "categories": ["frontend"],
       "iconType": "bootstrap",
-      "iconClass": "bi bi-palette-fill",
-      "iconStyle": "color: #4c72b0;"
+      "iconClass": "bi bi-camera-video-fill",
+      "iconStyle": "color: #ef4444;"
     },
     {
-      "id": 22,
+      "id": 41,
+      "name": "Streamlit",
+      "categories": ["frontend"],
+      "iconType": "devicon",
+      "iconClass": "devicon-streamlit-plain colored"
+    },
+    {
+      "id": 42,
       "name": "Flask",
-      "categories": ["backend"],
+      "categories": ["frontend"],
       "iconType": "devicon",
       "iconClass": "devicon-flask-original",
       "iconStyle": "color: #000000;"
     },
     {
-      "id": 24,
-      "name": "Streamlit",
-      "categories": ["data-scientist", "frontend"],
-      "iconType": "devicon",
-      "iconClass": "devicon-streamlit-plain colored"
-    },
-    {
-      "id": 25,
-      "name": "FastAPI",
-      "categories": ["backend"],
-      "iconType": "devicon",
-      "iconClass": "devicon-fastapi-plain colored"
-    },
-    {
-      "id": 26,
-      "name": "Full-Stack Development",
-      "categories": ["backend", "frontend"],
-      "iconType": "bootstrap",
-      "iconClass": "bi bi-layers-half",
-      "iconStyle": "color: #3b82f6;"
-    },
-    {
-      "id": 27,
+      "id": 43,
       "name": "UX/UI Design (Figma)",
-      "categories": ["frontend", "fundamental"],
+      "categories": ["frontend"],
       "iconType": "devicon",
       "iconClass": "devicon-figma-plain colored"
     },
     {
-      "id": 29,
-      "name": "Database Design",
-      "categories": ["backend"],
-      "iconType": "bootstrap",
-      "iconClass": "bi bi-database-fill-check",
-      "iconStyle": "color: #06b6d4;"
-    },
-    {
-      "id": 31,
-      "name": "Git & GitHub Control",
-      "categories": ["tools"],
-      "iconType": "devicon",
-      "iconClass": "devicon-git-plain colored"
-    },
-    {
-      "id": 32,
+      "id": 44,
       "name": "Docker",
-      "categories": ["tools", "fundamental"],
+      "categories": ["devops"],
+      "featured": true,
       "iconType": "devicon",
       "iconClass": "devicon-docker-plain colored"
     },
     {
-      "id": 33,
-      "name": "Metabase",
-      "categories": ["data-analyse"],
+      "id": 45,
+      "name": "Git",
+      "categories": ["devops"],
+      "iconType": "devicon",
+      "iconClass": "devicon-git-plain colored"
+    },
+    {
+      "id": 46,
+      "name": "GitLab",
+      "categories": ["devops"],
+      "iconType": "devicon",
+      "iconClass": "devicon-gitlab-plain colored"
+    },
+    {
+      "id": 47,
+      "name": "uv",
+      "categories": ["devops"],
       "iconType": "bootstrap",
-      "iconClass": "bi bi-pie-chart-fill",
-      "iconStyle": "color: #509ee3;"
+      "iconClass": "bi bi-lightning-fill",
+      "iconStyle": "color: #a855f7;"
+    },
+    {
+      "id": 48,
+      "name": "CLI",
+      "categories": ["devops"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-terminal-fill",
+      "iconStyle": "color: #334155;"
+    },
+    {
+      "id": 49,
+      "name": "Windows",
+      "categories": ["devops"],
+      "iconType": "bootstrap",
+      "iconClass": "bi bi-windows",
+      "iconStyle": "color: #0078d4;"
+    },
+    {
+      "id": 50,
+      "name": "GitHub",
+      "categories": ["devops"],
+      "iconType": "devicon",
+      "iconClass": "devicon-github-original",
+      "iconStyle": "color: #181717;"
     }
   ]
 }

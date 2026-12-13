@@ -505,51 +505,98 @@
   padding: 80px 0;
 }
 
+.sec-tech-filters {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 10px;
+}
+
 .sec-tech-filter-btn {
   background: #ffffff;
   color: #475569;
   border: 1px solid #e2e8f0;
-  padding: 8px 22px;
-  border-radius: 30px;
+  padding: 8px 16px;
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
-  margin: 6px;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
-.sec-tech-filter-btn.active, .sec-tech-filter-btn:hover {
+.sec-tech-filter-count {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.3;
+  transition: all 0.25s ease;
+}
+
+.sec-tech-filter-btn.active,
+.sec-tech-filter-btn:hover {
   background: #65a6f0;
   color: #ffffff;
   border-color: #65a6f0;
-  box-shadow: 0 4px 12px rgba(101, 166, 240, 0.2);
+  box-shadow: 0 4px 12px rgba(101, 166, 240, 0.25);
+  transform: translateY(-1px);
+}
+
+.sec-tech-filter-btn.active .sec-tech-filter-count,
+.sec-tech-filter-btn:hover .sec-tech-filter-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .sec-tech-badge-item {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sec-tech-animate-in {
+  opacity: 0;
+  animation: secTechFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes secTechFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .sec-tech-badge-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  padding: 15px 20px;
+  padding: 14px 18px;
+  height: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 }
 
 .sec-tech-badge-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
   border-color: #cbd5e1;
 }
 
 .sec-tech-badge-card i {
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   color: #475569;
-  transition: color 0.3s ease;
+  flex-shrink: 0;
+  transition: color 0.25s ease, transform 0.25s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -557,12 +604,73 @@
 
 .sec-tech-badge-card:hover i {
   color: #65a6f0;
+  transform: scale(1.06);
 }
 
 .sec-tech-badge-name {
   font-weight: 600;
   color: #1e293b;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.sec-tech-status-text {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.sec-tech-status-text strong {
+  color: #1e293b;
+}
+
+.sec-tech-load-btn {
+  background: #ffffff;
+  color: #2563eb;
+  border: 1.5px solid #65a6f0;
+  box-shadow: 0 2px 8px rgba(101, 166, 240, 0.12);
+  transition: all 0.25s ease;
+}
+
+.sec-tech-load-btn:hover {
+  background: #65a6f0;
+  border-color: #65a6f0;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(101, 166, 240, 0.3);
+}
+
+@media (max-width: 575.98px) {
+  .sec-tech {
+    padding: 60px 0;
+  }
+
+  .sec-tech-filters {
+    gap: 7px;
+  }
+
+  .sec-tech-filter-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  .sec-tech-filter-count {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+  }
+
+  .sec-tech-badge-card {
+    padding: 12px 12px;
+    gap: 9px;
+  }
+
+  .sec-tech-badge-card i {
+    font-size: 1.45rem;
+  }
+
+  .sec-tech-badge-name {
+    font-size: 0.82rem;
+  }
 }
 
 /* ==========================================================================
