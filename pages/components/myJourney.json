@@ -8,9 +8,10 @@
     "achievements": [
       "Conduct literature review, Design questionnaires, and develop end-to-end backend for Major Recommendation Engine (Major Compass Test)",
       "Develop on end-to-end on Bilingual Multi-Agent AI Chatbot (Khmer & English)",
-      "Bamnang User Intelligence (Build dashboard for Management Team)"
+      "Bamnang User Intelligence (Build dashboard for Management Team)",
+      "Develop a computer vision-based face recognition system, covering face detection, feature extraction, and identity verification"
     ],
-    "tech": "Python, Google Development Kits, PostgreSQL, PGVector, Metabase",
+    "tech": "Python, Google Development Kits, PostgreSQL, PGVector, Metabase, OpenCV, Keras, FaceNet, Scikit-Learn",
     "badges": [
       {
         "text": "Recommendation Engine Project",
